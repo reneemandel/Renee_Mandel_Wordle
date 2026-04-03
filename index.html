@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wordle: Renee's Version</title>
+    
+    <!-- External Font that I like -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- External Script -->
+    <!-- window.onload is in the JS file to ensure the DOM is ready -->
+    <script src="wordle.js"></script>
+</head>
+<body>
+
+    <div id="game-container">
+        <h1>WORDLE</h1>
+        <p class="subtitle">Renee's Version</p>
+        <!-- color legend so players know what the colors mean -->
+        <div id="legend">
+            <div class="legend-item">
+                <div class="swatch correct"></div>
+                <span>Correct spot</span>
+            </div>
+            <div class="legend-item">
+                <div class="swatch present"></div>
+                <span>Wrong spot</span>
+            </div>
+            <div class="legend-item">
+                <div class="swatch absent"></div>
+                <span>Not in word</span>
+            </div>
+        </div>
+
+        <!-- The 6x5 grid board container -->
+         <!-- created in the JS file -->
+        <div id="board"></div>
+
+        <!-- Input box -->
+        <div id="input-section">
+            <input type="text" id="guess-input" maxlength="5" placeholder="GUESS">
+            <button id="check-btn">CHECK GUESS</button>
+            <!-- Restart button is hidden so it is revealed only when game ends -->
+            <button id="restart-btn" style="display:none;">PLAY AGAIN</button>
+        </div>
+
+        <!-- win/loss/error message area-->
+        <div id="message"></div>
+
+        <!-- keyboard created in JS -->
+        <div id="keyboard"></div>
+    </div>
+
+</body>
+</html>

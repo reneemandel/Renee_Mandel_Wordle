@@ -1,0 +1,146 @@
+/* page styling */
+body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #1a0624 0%, #2b0b3d 100%);
+    color: white;
+    min-height: 100vh;
+    margin: 0;
+}
+
+#game-container {
+    max-width: 450px;
+    width: 100%;
+    text-align: center;
+}
+
+h1 {
+    font-size: 3rem;
+    margin: 0;
+    color: #d1d8ff;
+    text-shadow: 3px 3px #7d5fff;
+}
+
+.subtitle {
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: #b39ddb;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* color legend */
+#legend {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 20px;
+    font-size: 0.8rem;
+    color: #b39ddb;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 2px solid transparent;
+    flex-shrink: 0;
+}
+
+/* 6x5 board */
+#board {
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+/* title styles */
+.tile {
+    width: 100%;
+    aspect-ratio: 1/1;
+    border: 2px solid #4e2a84;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.05);
+    box-sizing: border-box; /* Slide 57 */
+}
+
+/* colors for the keyboard logic */
+.correct { background-color: #7d5fff !important; border-color: #9c88ff; } /* found */
+.present { background-color: #ef81fb !important; border-color: #fbc2eb; } /* wrong place but found  */
+.absent  { background-color: #3d314a !important; border-color: #3d314a; color: #888; } /* wrong letter */
+
+/* win animation - extra feature */
+@keyframes flip {
+    0%   { transform: rotateY(0deg); }
+    50%  { transform: rotateY(90deg); }
+    100% { transform: rotateY(0deg); }
+}
+
+.win-flip {
+    animation: flip 0.6s ease;
+}
+/* Input styling */
+#guess-input {
+    padding: 12px;
+    border-radius: 25px;
+    border: 2px solid #7d5fff;
+    background: #1a0624;
+    color: white;
+    text-align: center;
+    width: 160px;
+    outline: none;
+}
+
+button {
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: none;
+    background: #7d5fff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* keyboard styling */
+#keyboard {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.key {
+    padding: 12px 8px;
+    border-radius: 8px;
+    background: #4e2a84;
+    min-width: 32px;
+    font-weight: bold;
+}
+
+/* Responsive styling */
+@media (max-width: 700px) {
+    .tile { font-size: 1.4rem; }
+    h1 { font-size: 2.2rem; }
+}
